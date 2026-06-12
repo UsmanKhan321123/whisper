@@ -27,7 +27,8 @@ export let userSchema = new Schema<IUser>({
     },
     avatar:{
         type:String,
-        default:''},
+        default:''
+    },
     
 },{timestamps:true});
 
