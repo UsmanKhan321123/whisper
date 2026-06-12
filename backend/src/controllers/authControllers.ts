@@ -10,7 +10,7 @@ export async function getMe(
 ) {
   try {
     let userId = req.userId;
-    if (!userId) res.status(404).json({ message: "Unauthorized" });
+    if (!userId)return res.status(404).json({ message: "Unauthorized" });
 
     let user = await User.findById(userId);
     if (!user) res.status(404).json({ message: "User not found" });
@@ -24,7 +24,7 @@ export async function getMe(
 export async function callback(req: Request, res: Response, next: NextFunction) {
   try {
     const { userId: clerkId    } = getAuth(req);
-    if (!clerkId) res.status(401).json({ message: "Unauthorized" });
+    if (!clerkId) return res.status(401).json({ message: "Unauthorized" });
 
     let user = await User.findOne({ clerkId });
     if (!user) {
@@ -40,7 +40,6 @@ export async function callback(req: Request, res: Response, next: NextFunction) 
     }
     res.json(user);
   } catch (error) {
-    res.status(500)
     next(error);
   }
 }
