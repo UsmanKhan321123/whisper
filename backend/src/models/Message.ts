@@ -17,7 +17,7 @@ let messageSchema = new Schema<IMessage>(
     },
     sender: {
       type: Schema.Types.ObjectId,
-      ref: "user",
+      ref: "User",
       required: true,
     },
     text: {
